@@ -1,0 +1,182 @@
+{
+ "_how_to": [
+  "1. Copy content/texts/_template-new-chapter.txt and rename it, e.g. 07-chapter-07-a.txt",
+  "2. Copy one block inside 'chapters', change id, title and texts",
+  "3. Add photos to assets/images and list them in 'photos' (use [] for none)",
+  "4. Put a comma between blocks, save, reload. Layouts: trio, wide, pair, mosaic, closing"
+ ],
+ "heroSubtitle": "./content/texts/00-hero-subtitle.txt",
+ "chapters": [
+  {
+   "id": "chapter-01",
+   "title": "Where it began",
+   "layout": "trio",
+   "photos": [
+    {
+     "src": "./assets/images/photo-01.jpg",
+     "width": 1280,
+     "height": 720,
+     "alt": "Our photo 1"
+    },
+    {
+     "src": "./assets/images/photo-02.jpg",
+     "width": 1415,
+     "height": 1111,
+     "alt": "Our photo 2"
+    },
+    {
+     "src": "./assets/images/photo-03.jpg",
+     "width": 720,
+     "height": 1280,
+     "alt": "Our photo 3"
+    }
+   ],
+   "texts": [
+    "./content/texts/01-chapter-01-a.txt",
+    "./content/texts/01-chapter-01-b.txt"
+   ]
+  },
+  {
+   "id": "chapter-02",
+   "title": "Campus days",
+   "layout": "wide",
+   "photos": [
+    {
+     "src": "./assets/images/photo-04.jpg",
+     "width": 1280,
+     "height": 822,
+     "alt": "Our photo 4"
+    },
+    {
+     "src": "./assets/images/photo-05.jpg",
+     "width": 2576,
+     "height": 1932,
+     "alt": "Our photo 5"
+    },
+    {
+     "src": "./assets/images/photo-06.jpg",
+     "width": 2576,
+     "height": 1932,
+     "alt": "Our photo 6"
+    }
+   ],
+   "texts": [
+    "./content/texts/02-chapter-02-a.txt",
+    "./content/texts/02-chapter-02-b.txt"
+   ]
+  },
+  {
+   "id": "chapter-03",
+   "title": "Evenings together",
+   "layout": "pair",
+   "photos": [
+    {
+     "src": "./assets/images/photo-07.jpg",
+     "width": 720,
+     "height": 1280,
+     "alt": "Our photo 7"
+    },
+    {
+     "src": "./assets/images/photo-08.jpg",
+     "width": 1198,
+     "height": 1599,
+     "alt": "Our photo 8"
+    },
+    {
+     "src": "./assets/images/photo-09.jpg",
+     "width": 899,
+     "height": 1599,
+     "alt": "Our photo 9"
+    },
+    {
+     "src": "./assets/images/photo-10.jpg",
+     "width": 1086,
+     "height": 1448,
+     "alt": "Our photo 10"
+    }
+   ],
+   "texts": [
+    "./content/texts/03-chapter-03-a.txt"
+   ]
+  },
+  {
+   "id": "chapter-04",
+   "title": "Little joys",
+   "layout": "mosaic",
+   "photos": [
+    {
+     "src": "./assets/images/photo-11.jpg",
+     "width": 720,
+     "height": 1280,
+     "alt": "Our photo 11"
+    },
+    {
+     "src": "./assets/images/photo-12.jpg",
+     "width": 1932,
+     "height": 2576,
+     "alt": "Our photo 12"
+    },
+    {
+     "src": "./assets/images/photo-13.jpg",
+     "width": 2576,
+     "height": 1449,
+     "alt": "Our photo 13"
+    },
+    {
+     "src": "./assets/images/photo-14.jpg",
+     "width": 1440,
+     "height": 1080,
+     "alt": "Our photo 14"
+    }
+   ],
+   "texts": [
+    "./content/texts/04-chapter-04-a.txt",
+    "./content/texts/04-chapter-04-b.txt"
+   ]
+  },
+  {
+   "id": "chapter-05",
+   "title": "Into 2027",
+   "layout": "mosaic",
+   "photos": [
+    {
+     "src": "./assets/images/photo-15.jpg",
+     "width": 720,
+     "height": 1280,
+     "alt": "Our photo 15"
+    },
+    {
+     "src": "./assets/images/photo-16.jpg",
+     "width": 1000,
+     "height": 1000,
+     "alt": "Our photo 16"
+    },
+    {
+     "src": "./assets/images/photo-17.jpg",
+     "width": 720,
+     "height": 1280,
+     "alt": "Our photo 17"
+    },
+    {
+     "src": "./assets/images/photo-18.jpg",
+     "width": 900,
+     "height": 1600,
+     "alt": "Our photo 18"
+    }
+   ],
+   "texts": [
+    "./content/texts/05-chapter-05-a.txt"
+   ]
+  },
+  {
+   "id": "chapter-06",
+   "title": "A quiet wish",
+   "layout": "closing",
+   "photos": [],
+   "texts": [
+    "./content/texts/06-chapter-06-closing.txt"
+   ],
+   "quote": "./content/texts/06-closing-quote.txt"
+  }
+ ]
+}
