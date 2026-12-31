@@ -1,0 +1,23 @@
+window.initHero=()=>{const c=document.getElementById('hero-canvas'),hero=document.getElementById('hero'),P=CONFIG.palette;
+try{const T=THREE,touch=matchMedia('(pointer: coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.z=9;
+const s=new T.Shape(),w=1.5,h=2.1,k=.3;
+s.moveTo(-w+k,-h);s.lineTo(w-k,-h);s.quadraticCurveTo(w,-h,w,-h+k);s.lineTo(w,h-k);s.quadraticCurveTo(w,h,w-k,h);s.lineTo(-w+k,h);s.quadraticCurveTo(-w,h,-w,h-k);s.lineTo(-w,-h+k);s.quadraticCurveTo(-w,-h,-w+k,-h);
+const g=new T.ExtrudeGeometry(s,{depth:.2,bevelThickness:.1,bevelSize:.1,bevelSegments:4});g.center();
+const card=new T.Mesh(g,new T.MeshPhysicalMaterial({color:P.mist,roughness:.18,metalness:.1,clearcoat:1,transparent:true,opacity:.28,transmission:touch?0:.6}));
+card.add(new T.LineSegments(new T.EdgesGeometry(g,30),new T.LineBasicMaterial({color:P.cyan,transparent:true,opacity:.7})));scene.add(card);
+scene.add(new T.AmbientLight(P.ink,.5));
+const l1=new T.PointLight(P.cyan,2),l2=new T.PointLight(P.mist,1.4);l1.position.set(3,3,4);l2.position.set(-4,-2,3);scene.add(l1,l2);
+[P.ocean,P.steel,P.cyan].forEach((col,i)=>{const m=new T.Mesh(new T.SphereGeometry(.7,24,24),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.18}));m.position.set([-3,3,1][i],[2,0,-3][i],-3);scene.add(m)});
+const rings=[2.8,3.4].map((n,i)=>{const m=new T.Mesh(new T.TorusGeometry(n,.01,8,90),new T.MeshBasicMaterial({color:P.mist,transparent:true,opacity:.25}));m.position.z=-1-i;scene.add(m);return m});
+let tx=0,ty=0,seen=true;
+const move=e=>{tx=(e.clientX/innerWidth-.5)*.7;ty=(e.clientY/innerHeight-.5)*.5};
+hero.addEventListener('pointermove',move);
+addEventListener('deviceorientation',e=>{if(touch&&e.gamma!=null){tx=Math.max(-.35,Math.min(.35,e.gamma/90));ty=Math.max(-.25,Math.min(.25,(e.beta-45)/120))}});
+const size=()=>{const a=hero.clientWidth,b=hero.clientHeight;r.setSize(a,b,false);cam.aspect=a/b;cam.position.z=a<b?11:9;cam.updateProjectionMatrix();r.render(scene,cam)};
+addEventListener('resize',size);size();
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
+if(!still)r.setAnimationLoop(t=>{if(!seen)return;card.rotation.y+=(tx-card.rotation.y)*.06;card.rotation.x+=(ty-card.rotation.x)*.06;card.position.z=Math.sin(t/1600)*.25;
+rings.forEach((m,i)=>{m.rotation.x=t/(7000+i*2000);m.rotation.y=t/9000});l1.position.x=3+tx*6;r.render(scene,cam)})
+}catch(e){document.documentElement.classList.add('no-webgl')}};
