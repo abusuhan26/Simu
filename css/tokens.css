@@ -1,0 +1,10 @@
+:root{
+ --abyss:#05161A;--slate:#072E33;--ocean:#0C7075;--cyan:#0F969C;--mist:#6DA5C0;--steel:#294D61;
+ --ink:#EDF6F8;--muted:rgba(237,246,248,.68);
+ --font-display:'Cormorant Garamond',Georgia,serif;
+ --font-body:'Plus Jakarta Sans','Noto Sans Bengali',system-ui,sans-serif;
+ --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;--space-6:64px;--space-7:96px;--space-8:128px;
+ --text-headline:clamp(44px,8.5vw,124px);--text-body:clamp(18px,2vw,30px);--text-label:clamp(14px,1.4vw,26px);
+ --glass:rgba(7,46,51,.54);--glass-dawn:rgba(5,22,26,.58);
+ --rim:1px solid rgba(109,165,192,.28);--specular:inset 0 1px 0 rgba(237,246,248,.14);--radius:24px;
+}

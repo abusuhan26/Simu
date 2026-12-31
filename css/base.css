@@ -1,0 +1,11 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--ocean) var(--abyss)}
+body{background:var(--abyss);color:var(--ink);font:300 var(--text-body)/1.68 var(--font-body);overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--mist);outline-offset:4px}
+[hidden]{display:none!important}
+.headline{font:500 var(--text-headline)/.95 var(--font-display);letter-spacing:-.025em}
+.label{font-size:var(--text-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sheen{background:linear-gradient(100deg,var(--mist),var(--ink) 50%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.year{font:italic 500 var(--text-body) var(--font-display);color:var(--mist);text-shadow:0 0 24px var(--cyan)}
